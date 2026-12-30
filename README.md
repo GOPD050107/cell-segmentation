@@ -6,6 +6,12 @@ polygonal wall outlines — the region of interest) with longitudinal fibers
 (parallel striations — not of interest) and fine interior fibrillar texture
 that must not be mistaken for cell walls.
 
+**Result on this dataset:** 178 images processed, 91 kept, 87 skipped, 3,166 cells segmented.
+
+![Input wall map above, segmented cells below](docs/before-after.jpg)
+
+*Upper: input wall map. Lower: accepted cells. Uncolored fibers were missed, and some regions merge several fibers.*
+
 ## What it does
 
 For every image in `Dataset/`:
@@ -58,3 +64,13 @@ may need retuning — the `overlay/` output is meant for that visual QC.
 - `summary.csv` — per-image kept/skipped decision and stats
 
 Across this dataset's 178 images: 91 kept, 87 skipped, 3166 cells segmented.
+
+## Limitations
+
+- There is no manually annotated ground truth, so accuracy has not been measured.
+- Low-contrast walls can leave neighboring fibers merged. Check `overlay/` before using the measurements.
+- Areas and diameters are in pixels.
+
+## Related
+
+[myofiber-pipeline](https://github.com/GOPD050107/myofiber-pipeline) works from the original H&E images and uses Cellpose as its primary method.
